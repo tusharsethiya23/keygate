@@ -1,5 +1,5 @@
 // One function that guards an endpoint: it checks the API key (Step 4)
-// and then applies the rate limit (this step).
+// and then applies the rate limit (Step 5).
 //
 // Endpoints call it first:
 //   const guard = await protect(request);
