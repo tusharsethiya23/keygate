@@ -19,5 +19,9 @@ const usageLogSchema = new mongoose.Schema(
 // Speeds up "show me this key's recent usage" queries.
 usageLogSchema.index({ apiKeyId: 1, createdAt: -1 });
 
+// Automatically delete log entries after 30 days, so the collection
+// cannot grow forever. MongoDB runs this cleanup in the background.
+usageLogSchema.index({ createdAt: 1 }, { expireAfterSeconds: 60 * 60 * 24 * 30 });
+
 export const UsageLog =
   mongoose.models.UsageLog || mongoose.model("UsageLog", usageLogSchema);

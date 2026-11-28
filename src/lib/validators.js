@@ -34,3 +34,9 @@ export function formatZodErrors(error) {
     message: issue.message,
   }));
 }
+
+// Rules for the query string of GET /api/usage
+// e.g. /api/usage?days=14   (how many past days to include, 1 to 30)
+export const usageQuerySchema = z.object({
+  days: z.coerce.number().int().min(1).max(30).default(7),
+});

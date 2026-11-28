@@ -7,49 +7,37 @@
 //   author - only quotes whose author name contains this text
 
 import { NextResponse } from "next/server";
-import { protect } from "@/lib/protect";
+import { withApiKey } from "@/lib/protect";
 import { listQuotesSchema, formatZodErrors } from "@/lib/validators";
 import { quotes } from "@/data/quotes";
 
-export async function GET(request) {
-  try {
-    // 1. Check the API key and the rate limit first.
-    const guard = await protect(request);
-    if (!guard.ok) return guard.response;
-
-    // 2. Validate the query parameters from the URL.
-    const parsed = listQuotesSchema.safeParse(
-      Object.fromEntries(request.nextUrl.searchParams)
-    );
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid query parameters", details: formatZodErrors(parsed.error) },
-        { status: 400, headers: guard.headers }
-      );
-    }
-    const { page, limit, tag, author } = parsed.data;
-
-    // 3. Apply the filters.
-    let results = quotes;
-    if (tag) {
-      results = results.filter((q) => q.tags.includes(tag));
-    }
-    if (author) {
-      results = results.filter((q) => q.author.toLowerCase().includes(author));
-    }
-
-    // 4. Cut out the requested page.
-    const total = results.length;
-    const totalPages = Math.max(1, Math.ceil(total / limit));
-    const start = (page - 1) * limit;
-    const data = results.slice(start, start + limit);
-
+export const GET = withApiKey(async (request) => {
+  // 1. Validate the query parameters from the URL.
+  const parsed = listQuotesSchema.safeParse(
+    Object.fromEntries(request.nextUrl.searchParams)
+  );
+  if (!parsed.success) {
     return NextResponse.json(
-      { data, pagination: { page, limit, total, totalPages } },
-      { headers: guard.headers } // adds the X-RateLimit-* headers
+      { error: "Invalid query parameters", details: formatZodErrors(parsed.error) },
+      { status: 400 }
     );
-  } catch (error) {
-    console.error("GET /api/v1/quotes failed:", error);
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
-}
+  const { page, limit, tag, author } = parsed.data;
+
+  // 2. Apply the filters.
+  let results = quotes;
+  if (tag) {
+    results = results.filter((q) => q.tags.includes(tag));
+  }
+  if (author) {
+    results = results.filter((q) => q.author.toLowerCase().includes(author));
+  }
+
+  // 3. Cut out the requested page.
+  const total = results.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const start = (page - 1) * limit;
+  const data = results.slice(start, start + limit);
+
+  return NextResponse.json({ data, pagination: { page, limit, total, totalPages } });
+});
