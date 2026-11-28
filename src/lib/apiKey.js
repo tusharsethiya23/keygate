@@ -7,7 +7,7 @@
 
 import { randomBytes, createHash } from "node:crypto";
 
-const KEY_PREFIX = "kg_live_";
+export const KEY_PREFIX = "kg_live_";
 
 // Creates a new random key and returns everything we need to save it.
 export function generateApiKey() {
