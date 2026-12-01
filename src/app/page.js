@@ -1,69 +1,25 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// app/page.js
+// This is the homepage of Keygate. It works as a simple docs page
+// that tells visitors what the API does and how to use it.
+// Replace the example routes below with your real ones.
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main style={{ maxWidth: "700px", margin: "0 auto", padding: "40px", fontFamily: "sans-serif" }}>
+      <h1>Keygate API</h1>
+      <p>A public API protected by API keys and rate limiting.</p>
+
+      <h2>1. Get your API key</h2>
+      <p>Send a POST request to:</p>
+      <pre>POST https://keygate-tan.vercel.app/api/keys</pre>
+
+      <h2>2. Use your key</h2>
+      <p>Send the key in the request header:</p>
+      <pre>{`GET https://keygate-tan.vercel.app/api/data
+x-api-key: YOUR_KEY_HERE`}</pre>
+
+      <h2>3. Rate limit</h2>
+      <p>Each key can make a limited number of requests per minute. If you go over, you get a 429 error. Wait a bit and try again.</p>
+    </main>
   );
 }
