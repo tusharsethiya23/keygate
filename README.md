@@ -3,7 +3,7 @@
 A small public Quotes API with **API key authentication, per-key rate limiting and usage analytics**.
 Built with Next.js (JavaScript), MongoDB and Redis.
 
-**Live demo:** https://YOUR-APP.vercel.app
+**Live demo:**keygate-tan.vercel.app
 
 ## Features
 
@@ -34,12 +34,12 @@ Next.js (App Router), MongoDB + Mongoose, Upstash Redis, Zod, Vitest
 
 ```bash
 # 1. Create a key (the full key is shown only once)
-curl -X POST https://YOUR-APP.vercel.app/api/keys \
+curl -X POST keygate-tan.vercel.app/api/keys \
   -H "Content-Type: application/json" \
   -d '{"name": "My app", "email": "me@example.com"}'
 
 # 2. Use it
-curl https://YOUR-APP.vercel.app/api/v1/quotes/random \
+curl keygate-tan.vercel.appapi/v1/quotes/random \
   -H "x-api-key: kg_live_your_key_here"
 ```
 
